@@ -22,6 +22,8 @@ void main() {
     await tester.tap(find.text('Quero Doar'));
     await tester.pumpAndSettle();
 
+    await tester.ensureVisible(find.text('Publicar Doação'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Publicar Doação'));
     await tester.pump();
 
