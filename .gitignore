@@ -1,0 +1,27 @@
+# Flutter / Dart
+.dart_tool/
+.packages
+build/
+pubspec.lock
+.flutter-plugins
+.flutter-plugins-dependencies
+.metadata
+
+# IDEs
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+
+# Android / iOS / Web / Desktop build artifacts
+android/.gradle/
+android/captures/
+android/local.properties
+ios/Pods/
+ios/.symlinks/
+coverage/
+
+# OS
+.DS_Store
+Thumbs.db
