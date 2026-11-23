@@ -210,8 +210,11 @@ class _ListagemDoacoesScreenState extends State<ListagemDoacoesScreen> {
               ),
               const SizedBox(height: 8),
 
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              Wrap(
+                alignment: WrapAlignment.spaceBetween,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: 8,
+                runSpacing: 4,
                 children: [
                   FilterChip(
                     key: const Key('chip_apenas_disponiveis'),

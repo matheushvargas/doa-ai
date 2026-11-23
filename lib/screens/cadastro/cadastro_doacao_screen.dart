@@ -109,12 +109,18 @@ class _CadastroDoacaoScreenState extends State<CadastroDoacaoScreen> {
 
             DropdownButtonFormField<String>(
               value: _categoriaSelecionada,
+              isExpanded: true,
               decoration: const InputDecoration(
                 labelText: 'Categoria *',
                 prefixIcon: Icon(Icons.category_outlined),
               ),
               items: AppConstants.categorias
-                  .map((cat) => DropdownMenuItem(value: cat, child: Text(cat)))
+                  .map(
+                    (cat) => DropdownMenuItem(
+                      value: cat,
+                      child: Text(cat, overflow: TextOverflow.ellipsis),
+                    ),
+                  )
                   .toList(),
               onChanged: (val) {
                 if (val != null) setState(() => _categoriaSelecionada = val);
@@ -124,12 +130,18 @@ class _CadastroDoacaoScreenState extends State<CadastroDoacaoScreen> {
 
             DropdownButtonFormField<String>(
               value: _regiaoSelecionada,
+              isExpanded: true,
               decoration: const InputDecoration(
                 labelText: 'Região / Bairro *',
                 prefixIcon: Icon(Icons.location_on_outlined),
               ),
               items: AppConstants.regioes
-                  .map((reg) => DropdownMenuItem(value: reg, child: Text(reg)))
+                  .map(
+                    (reg) => DropdownMenuItem(
+                      value: reg,
+                      child: Text(reg, overflow: TextOverflow.ellipsis),
+                    ),
+                  )
                   .toList(),
               onChanged: (val) {
                 if (val != null) setState(() => _regiaoSelecionada = val);

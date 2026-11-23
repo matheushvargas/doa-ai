@@ -43,12 +43,14 @@ class HomeScreen extends StatelessWidget {
                       children: [
                         Icon(Icons.volunteer_activism, color: Colors.white, size: 32),
                         SizedBox(width: 10),
-                        Text(
-                          'Bem-vindo ao Doa Aí!',
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 22,
-                            fontWeight: FontWeight.bold,
+                        Expanded(
+                          child: Text(
+                            'Bem-vindo ao Doa Aí!',
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 22,
+                              fontWeight: FontWeight.bold,
+                            ),
                           ),
                         ),
                       ],
@@ -113,11 +115,13 @@ class HomeScreen extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text(
-                    'Doações Recentes',
-                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                          fontWeight: FontWeight.bold,
-                        ),
+                  Expanded(
+                    child: Text(
+                      'Doações Recentes',
+                      style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                            fontWeight: FontWeight.bold,
+                          ),
+                    ),
                   ),
                   TextButton(
                     onPressed: () {
