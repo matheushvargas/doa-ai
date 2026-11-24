@@ -10,6 +10,7 @@ jobs:
   build-apk:
     name: Testar e Gerar APK (Android)
     runs-on: ubuntu-latest
+    timeout-minutes: 25
 
     steps:
       - name: Baixar código do repositório
@@ -21,10 +22,11 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Configurar Flutter (stable)
+      - name: Configurar Flutter 3.50.1
         uses: subosito/flutter-action@v2
         with:
           channel: 'stable'
+          flutter-version: '3.50.1'
           cache: true
 
       - name: Instalar dependências
@@ -41,3 +43,4 @@ jobs:
         with:
           name: doa-ai-release-apk
           path: build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error

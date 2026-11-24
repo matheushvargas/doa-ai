@@ -150,7 +150,7 @@ class _ListagemDoacoesScreenState extends State<ListagemDoacoesScreen> {
                   Expanded(
                     child: DropdownButtonFormField<String>(
                       key: const Key('filtro_categoria'),
-                      value: _categoriaFiltro,
+                      initialValue: _categoriaFiltro,
                       isExpanded: true,
                       decoration: const InputDecoration(
                         labelText: 'Categoria',
@@ -180,7 +180,7 @@ class _ListagemDoacoesScreenState extends State<ListagemDoacoesScreen> {
                   Expanded(
                     child: DropdownButtonFormField<String>(
                       key: const Key('filtro_regiao'),
-                      value: _regiaoFiltro,
+                      initialValue: _regiaoFiltro,
                       isExpanded: true,
                       decoration: const InputDecoration(
                         labelText: 'Região',
