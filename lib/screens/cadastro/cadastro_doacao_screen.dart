@@ -108,7 +108,7 @@ class _CadastroDoacaoScreenState extends State<CadastroDoacaoScreen> {
             const SizedBox(height: 16),
 
             DropdownButtonFormField<String>(
-              value: _categoriaSelecionada,
+              initialValue: _categoriaSelecionada,
               isExpanded: true,
               decoration: const InputDecoration(
                 labelText: 'Categoria *',
@@ -129,7 +129,7 @@ class _CadastroDoacaoScreenState extends State<CadastroDoacaoScreen> {
             const SizedBox(height: 16),
 
             DropdownButtonFormField<String>(
-              value: _regiaoSelecionada,
+              initialValue: _regiaoSelecionada,
               isExpanded: true,
               decoration: const InputDecoration(
                 labelText: 'Região / Bairro *',

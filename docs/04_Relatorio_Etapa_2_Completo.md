@@ -7,16 +7,26 @@
 
 ---
 
-## 5.1.1 Aplicação Mobile
+## 5.1.1 Elaboração da Aplicação Mobile
 
-O **Doa Aí** é um aplicativo mobile desenvolvido em **Flutter** (linguagem Dart) pensado para aproximar pessoas que têm itens para doar (como alimentos, roupas, móveis, livros e brinquedos) de pessoas que estão precisando dessas doações na mesma região.
+O **Doa Aí** é um protótipo de aplicativo de doações desenvolvido em Flutter e Dart, com componentes do Material Design. O aplicativo reúne ofertas de itens como alimentos, roupas e livros e permite localizar doações por categoria e região.
 
-Escolhemos o Flutter por permitir criar uma interface limpa com Material Design e facilitar a criação de testes automatizados com o pacote `flutter_test`. O código foi dividido em pastas dentro de `lib/` (`models`, `repositories`, `screens`, `widgets` e `core`) para separar os dados da parte visual.
+O ponto de entrada em lib/main.dart configura o tema e a navegação. A interface fica em screens/ e widgets/, as configurações em core/, e os dados e as regras de cadastro, filtragem e reserva em models/ e repositories/. O repositório mantém as doações em memória durante a sessão e inicia com três exemplos. Os cadastros e as reservas da sessão são descartados ao fechar ou recarregar o aplicativo.
 
-O aplicativo possui três telas principais integradas por uma barra de navegação inferior:
-1. **Tela Inicial (`HomeScreen`):** Mostra um banner explicando o app, a contagem de doações cadastradas, botões de atalho ("Quero Doar" e "Buscar Doações") e as últimas doações publicadas.
-2. **Cadastro de Doação (`CadastroDoacaoScreen`):** Formulário onde o doador preenche o título do item, escolhe a categoria e a região, descreve o estado de conservação e informa seu nome e telefone/WhatsApp. Todos os campos possuem validação para evitar cadastros em branco.
-3. **Listagem e Busca (`ListagemDoacoesScreen`):** Exibe todas as doações cadastradas e permite pesquisar por palavra-chave, além de filtrar por categoria, por região e por status ("Apenas disponíveis"). Ao clicar em "Quero Receber", o usuário vê os dados de contato do doador e pode reservar o item.
+Uma barra inferior dá acesso às três telas principais.
+
+1. **Início.** Apresenta o objetivo do aplicativo, a quantidade de doações cadastradas e até três doações recentes. Os atalhos **Quero Doar** e **Buscar Doações** levam ao cadastro e à listagem.
+2. **Cadastro.** O doador informa título, categoria, região, descrição, nome e telefone ou WhatsApp. Categoria e região têm opções iniciais. O formulário bloqueia o envio de campos de texto obrigatórios vazios. Após um cadastro válido, o aplicativo exibe uma confirmação e abre a listagem.
+3. **Listagem e reserva.** A pesquisa consulta título e descrição. Os filtros por categoria, região e disponibilidade podem ser combinados. Em **Quero Receber**, o usuário consulta os detalhes e o contato do doador. A confirmação altera o status para **Reservada** e o item deixa de aparecer quando o filtro **Apenas disponíveis** está ativo.
+
+### Evidências da aplicação
+
+As capturas foram feitas no Microsoft Edge, com dimensões de tela de celular e dados de demonstração.
+
+1. [Tela inicial com os atalhos e as doações recentes](evidencias/01-tela-inicial.png)
+2. [Formulário preenchido para cadastrar uma doação](evidencias/02-cadastro.png)
+3. [Listagem com a busca por «Cesta» e o filtro «Apenas disponíveis»](evidencias/03-listagem-filtros.png)
+4. [Detalhes da doação com a opção de confirmar a reserva](evidencias/04-reserva.png)
 
 ---
 
