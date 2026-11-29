@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Relatório Final – Etapa 2 | Projeto Doa Aí</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 3cm 2cm 2cm 3cm;
+      @bottom-right {
+        content: counter(page);
+        font-family: "Times New Roman", Times, serif;
+        font-size: 10pt;
+      }
+    }
+
+    @page :first {
+      @bottom-right {
+        content: "";
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Times New Roman", Times, serif;
+      font-size: 12pt;
+      line-height: 1.5;
+      color: #000000;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Capa e Folha de Rosto ABNT */
+    .cover {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 24.5cm;
+      page-break-after: always;
+    }
+
+    .cover-header {
+      font-weight: bold;
+      font-size: 12pt;
+      line-height: 1.4;
+      text-transform: uppercase;
+    }
+
+    .cover-authors {
+      font-weight: bold;
+      font-size: 12pt;
+      line-height: 1.6;
+      text-transform: uppercase;
+      margin-top: 2.5cm;
+    }
+
+    .cover-title {
+      font-weight: bold;
+      font-size: 13pt;
+      line-height: 1.5;
+      text-transform: uppercase;
+      margin-top: 3cm;
+    }
+
+    .cover-title .subtitle {
+      display: block;
+      margin-top: 12pt;
+    }
+
+    .cover-footer {
+      font-size: 12pt;
+      line-height: 1.4;
+      margin-top: 3cm;
+    }
+
+    /* Sumario */
+    .toc-page {
+      page-break-after: always;
+    }
+
+    .toc-title {
+      font-size: 13pt;
+      font-weight: bold;
+      text-align: center;
+      text-transform: uppercase;
+      margin-bottom: 18pt;
+    }
+
+    .toc-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .toc-list li {
+      margin-bottom: 5pt;
+      font-size: 11.5pt;
+    }
+
+    .toc-l1 { font-weight: bold; margin-top: 6pt; }
+    .toc-l2 { padding-left: 16pt; font-weight: bold; }
+    .toc-l3 { padding-left: 32pt; }
+
+    /* Títulos das seções */
+    h1 {
+      font-size: 13pt;
+      font-weight: bold;
+      margin: 18pt 0 10pt 0;
+      page-break-after: avoid;
+    }
+
+    h2 {
+      font-size: 12pt;
+      font-weight: bold;
+      margin: 14pt 0 8pt 0;
+      page-break-after: avoid;
+    }
+
+    h3 {
+      font-size: 12pt;
+      font-weight: bold;
+      margin: 12pt 0 6pt 0;
+      page-break-after: avoid;
+    }
+
+    p {
+      text-align: justify;
+      text-indent: 1.25cm;
+      margin: 0 0 8pt 0;
+    }
+
+    p.no-indent {
+      text-indent: 0;
+    }
+
+    ul, ol {
+      margin: 6pt 0 10pt 1.25cm;
+      padding-left: 14pt;
+    }
+
+    li {
+      text-align: justify;
+      margin-bottom: 4pt;
+    }
+
+    /* Tabelas */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10pt 0 14pt 0;
+      font-size: 10pt;
+      line-height: 1.35;
+      page-break-inside: auto;
+    }
+
+    tr {
+      page-break-inside: avoid;
+      page-break-after: auto;
+    }
+
+    th, td {
+      border: 1px solid #444444;
+      padding: 6pt 7pt;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background-color: #e9ecef;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    /* Blocos de código e terminal */
+    pre {
+      background-color: #f6f8fa;
+      border: 1px solid #d0d7de;
+      border-radius: 4px;
+      padding: 8pt 10pt;
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 9pt;
+      line-height: 1.35;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin: 6pt 0 12pt 0;
+      page-break-inside: avoid;
+    }
+
+    code {
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 10pt;
+    }
+
+    /* Figuras */
+    .figure-box {
+      text-align: center;
+      margin: 12pt 0 14pt 0;
+      page-break-inside: avoid;
+    }
+
+    .figure-caption {
+      font-size: 10pt;
+      font-weight: bold;
+      margin-bottom: 6pt;
+      text-align: center;
+    }
+
+    .figure-box img {
+      max-width: 92%;
+      max-height: 13.5cm;
+      border: 1px solid #cccccc;
+    }
+
+    .figure-source {
+      font-size: 9.5pt;
+      margin-top: 4pt;
+      text-align: center;
+    }
+
+    /* Referências ABNT */
+    .ref-item {
+      text-indent: 0;
+      text-align: left;
+      margin-bottom: 10pt;
+      font-size: 11.5pt;
+      word-break: break-word;
+    }
+
+    a {
+      color: #000000;
+      text-decoration: underline;
+    }
+
+    .page-break {
+      page-break-before: always;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CAPA -->
+  <div class="cover">
+    <div class="cover-header">
+      UNIVERSIDADE DO VALE DO ITAJAÍ – UNIVALI<br />
+      CURSO SUPERIOR DE TECNOLOGIA EM ANÁLISE E DESENVOLVIMENTO DE SISTEMAS
+    </div>
+
+    <div class="cover-authors">
+      MATHEUS HENRIQUE VARGAS<br />
+      IURILENE SOUSA DOS SANTOS
+    </div>
+
+    <div class="cover-title">
+      RELATÓRIO FINAL – ETAPA 2
+      <span class="subtitle">
+        DOA AÍ: APLICATIVO PARA CONECTAR PESSOAS QUE PRECISAM DE DOAÇÕES A QUEM PODE AJUDAR
+      </span>
+    </div>
+
+    <div class="cover-footer">
+      Navegantes – SC<br />
+      2026
+    </div>
+  </div>
+
+  <!-- SUMÁRIO -->
+  <div class="toc-page">
+    <div class="toc-title">Sumário</div>
+    <ul class="toc-list">
+      <li class="toc-l1">1 Introdução</li>
+      <li class="toc-l1">2 Geração de Ideia</li>
+      <li class="toc-l1">3 Prova de Conceito</li>
+      <li class="toc-l1">4 Etapa 1</li>
+      <li class="toc-l2">4.1 Definição do Escopo do Projeto</li>
+      <li class="toc-l3">4.1.1 Compreensão do Problema na Comunidade</li>
+      <li class="toc-l3">4.1.2 Definição Clara do Objetivo</li>
+      <li class="toc-l3">4.1.3 Delimitação do Escopo</li>
+      <li class="toc-l3">4.1.4 Identificação dos Stakeholders da Comunidade</li>
+      <li class="toc-l3">4.1.5 Atividades e Tarefas Principais</li>
+      <li class="toc-l3">4.1.6 Ferramentas de Desenvolvimento e Teste</li>
+      <li class="toc-l3">4.1.7 Métricas de Sucesso</li>
+      <li class="toc-l3">4.1.8 Cronograma e Recursos</li>
+      <li class="toc-l1">5 Etapa 2</li>
+      <li class="toc-l2">5.1 Aplicação, Testes e Validação de um Projeto Orientado a Testes com Programação Mobile</li>
+      <li class="toc-l3">5.1.1 Elaboração da Aplicação Mobile</li>
+      <li class="toc-l3">5.1.2 Elaboração dos Testes</li>
+      <li class="toc-l3">5.1.3 Validação do Projeto</li>
+      <li class="toc-l3">5.1.4 Ciclo de Desenvolvimento e Validação com TDD</li>
+      <li class="toc-l1">6 SCRUM Configurado</li>
+      <li class="toc-l1">7 Vídeo de Apresentação</li>
+      <li class="toc-l2">7.1 Etapa 1</li>
+      <li class="toc-l2">7.2 Etapa 2</li>
+      <li class="toc-l1">8 Conclusão</li>
+      <li class="toc-l1">9 Referências Bibliográficas</li>
+    </ul>
+  </div>
+
+  <!-- 1 INTRODUÇÃO -->
+  <h1>1 Introdução</h1>
+  <p>
+    A solidariedade comunitária pode ser fortalecida quando pessoas, famílias, organizações sociais e comerciantes conseguem identificar necessidades e oferecer recursos de maneira organizada. Entretanto, a divulgação de pedidos de ajuda costuma ocorrer em diferentes canais, como grupos de mensagens, redes sociais, contatos pessoais e murais locais. Essa dispersão pode dificultar a localização de doações disponíveis, a confirmação de que um item ainda está sendo oferecido e a comunicação entre quem doa e quem recebe.
+  </p>
+  <p>
+    Este relatório apresenta a concepção e a implementação do <em>Doa Aí</em>, um aplicativo mobile desenvolvido para aproximar pessoas que desejam doar itens em bom estado de pessoas ou instituições que necessitam deles. A solução centraliza anúncios de doação, permite a busca por categoria e região, e facilita o contato entre as partes, sem realizar transações financeiras. Entre os itens previstos estão roupas, calçados, brinquedos, livros, materiais escolares, utensílios domésticos e alimentos não perecíveis dentro do prazo de validade.
+  </p>
+  <p>
+    A proposta relaciona tecnologia e participação social, contribuindo potencialmente para a inclusão e para o melhor aproveitamento de bens ainda utilizáveis. Essa finalidade dialoga com o Objetivo de Desenvolvimento Sustentável 10, voltado à redução das desigualdades, e com o ODS 12, que incentiva padrões de consumo e produção responsáveis (NAÇÕES UNIDAS BRASIL, s.d.-a; s.d.-b).
+  </p>
+  <p>
+    Na Etapa 1, foram delimitados o problema, a proposta de solução, a prova de conceito, os participantes interessados, os recursos previstos e a organização inicial do trabalho com base no Scrum. Na Etapa 2, o projeto avançou para o desenvolvimento da aplicação mobile em Flutter, a construção de testes automatizados orientados a testes (TDD), a validação com usuários reais por meio de questionário e a consolidação dos resultados alcançados.
+  </p>
+
+  <!-- 2 GERAÇÃO DE IDEIA -->
+  <h1>2 Geração de Ideia</h1>
+  <p>
+    A ideia do <em>Doa Aí</em> surgiu da possibilidade de tornar mais simples o encontro entre a oferta e a procura por doações na comunidade. Em vez de depender exclusivamente de publicações dispersas, o usuário passa a contar com um espaço digital no qual pode cadastrar um item disponível ou consultar itens anunciados por outras pessoas. A ideia central é transformar uma intenção solidária em uma oportunidade de contato mais clara, com informações mínimas padronizadas.
+  </p>
+  <p>
+    A proposta considera dois perfis principais: doadores, que publicam itens que desejam entregar sem cobrança, e pessoas ou organizações beneficiárias, que pesquisam ofertas compatíveis com suas necessidades. Um mesmo usuário poderá assumir os dois papéis. O aplicativo também poderá ser utilizado por entidades comunitárias, associações de bairro, instituições religiosas, organizações sem fins lucrativos e projetos de apoio social, desde que respeitadas as regras de cadastro e segurança.
+  </p>
+  <p class="no-indent">Funcionalidades iniciais consideradas:</p>
+  <ul>
+    <li>cadastro e autenticação simples de usuários;</li>
+    <li>publicação de uma doação com título, descrição, categoria, estado de conservação, imagem opcional e região aproximada;</li>
+    <li>consulta e filtragem de anúncios por categoria e proximidade, sem expor endereço residencial publicamente;</li>
+    <li>visualização do estado do anúncio, como disponível, reservado ou concluído;</li>
+    <li>canal de contato entre as partes interessadas, com orientações para combinar a entrega;</li>
+    <li>opção de denunciar conteúdo inadequado e solicitar a remoção de um anúncio.</li>
+  </ul>
+  <p>
+    Para manter o escopo inicial controlado, o aplicativo não faz pagamentos, não promete a verificação da condição de todos os itens e não substitui serviços públicos de assistência social.
+  </p>
+
+  <!-- 3 PROVA DE CONCEITO -->
+  <h1>3 Prova de Conceito</h1>
+  <p>
+    A prova de conceito teve como objetivo demonstrar, em escala reduzida, que o fluxo essencial do <em>Doa Aí</em> pode ser compreendido e executado antes do desenvolvimento completo. Na Etapa 1, a equipe propôs construir um protótipo navegável de baixa fidelidade, utilizando telas simuladas para validar a clareza do fluxo principal.
+  </p>
+  <p class="no-indent">O fluxo definido na prova de conceito contemplou:</p>
+  <ul>
+    <li>Tela inicial com opções de cadastrar e explorar doações disponíveis.</li>
+    <li>Tela de listagem com cartões contendo nome do item, categoria, região aproximada e situação do anúncio.</li>
+    <li>Tela de detalhes com descrição, condição do item e opção de demonstrar interesse.</li>
+    <li>Tela de criação de anúncio, com campos obrigatórios e orientação de dados mínimos.</li>
+    <li>Confirmação de interesse e exibição do contato para combinar a entrega.</li>
+  </ul>
+  <p>
+    A demonstração também levou em consideração a proteção de dados prevista na Lei Geral de Proteção de Dados Pessoais (LGPD), que estabelece princípios como finalidade, necessidade, transparência e segurança no tratamento de dados pessoais (BRASIL, 2018). Por isso, a localização foi restringida à região aproximada nos anúncios públicos.
+  </p>
+
+  <!-- 4 ETAPA 1 -->
+  <h1>4 Etapa 1</h1>
+  <h2>4.1 Definição do Escopo do Projeto</h2>
+  <p>
+    O escopo da Etapa 1 contemplou a compreensão preliminar do problema, a descrição da solução proposta, a identificação dos usuários e interessados, o planejamento das funcionalidades prioritárias e a organização das tarefas, preparando a base para a implementação funcional e os testes da Etapa 2.
+  </p>
+
+  <h3>4.1.1 Compreensão do Problema na Comunidade</h3>
+  <p>
+    O problema investigado é a dificuldade de encontrar, em um único local, informações atualizadas sobre itens disponíveis para doação e sobre necessidades de pessoas ou instituições da comunidade. Quando as informações ficam espalhadas em diferentes canais, potenciais beneficiários podem não saber onde procurar, enquanto doadores têm dificuldade para encontrar alguém que precise do item. Anúncios antigos, descrições incompletas e falta de clareza sobre a disponibilidade também podem gerar contatos sem resultado.
+  </p>
+
+  <h3>4.1.2 Definição Clara do Objetivo</h3>
+  <p>
+    Desenvolver e avaliar, de forma incremental, um aplicativo mobile que facilite a divulgação, a busca e o contato relacionado a doações gratuitas de bens e materiais, reunindo anúncios organizados por categoria e região e adotando cuidados básicos de privacidade e segurança.
+  </p>
+  <p class="no-indent">Objetivos específicos:</p>
+  <ul>
+    <li>identificar necessidades e dificuldades de possíveis usuários por meio de levantamento exploratório;</li>
+    <li>definir as funcionalidades essenciais para uma primeira versão do aplicativo;</li>
+    <li>elaborar um protótipo navegável que represente o fluxo de publicação e busca de doações;</li>
+    <li>estabelecer critérios de usabilidade, clareza e funcionamento para a validação posterior;</li>
+    <li>organizar o trabalho da equipe com papéis, backlog, tarefas e revisões inspirados no Scrum.</li>
+  </ul>
+
+  <h3>4.1.3 Delimitação do Escopo</h3>
+  <p>
+    A primeira versão foi delimitada à publicação e consulta de anúncios de doação de itens materiais, com categorias simples, descrição, região aproximada e indicação de disponibilidade, contemplando tela inicial, cadastro, listagem com filtros, detalhes do anúncio e reserva de interesse.
+  </p>
+  <p class="no-indent">Estão incluídos no escopo:</p>
+  <ul>
+    <li>levantamento inicial de requisitos e elaboração de perfis de usuário;</li>
+    <li>prototipação e implementação das telas principais e do fluxo básico de navegação;</li>
+    <li>definição dos dados de um anúncio e de seus estados;</li>
+    <li>planejamento e execução de testes automatizados (TDD) e validação de usabilidade;</li>
+    <li>documentação das decisões, das limitações e das melhorias identificadas.</li>
+  </ul>
+  <p class="no-indent">Não estão incluídos nesta fase:</p>
+  <ul>
+    <li>pagamentos, venda de produtos ou cobrança por doações;</li>
+    <li>serviço próprio de transporte ou logística para entrega dos itens;</li>
+    <li>validação documental de todos os usuários ou garantia da qualidade de cada doação;</li>
+    <li>integração com sistemas governamentais, instituições financeiras ou serviços externos;</li>
+    <li>lançamento público em lojas de aplicativos (Play Store / App Store) e operação em escala.</li>
+  </ul>
+
+  <h3>4.1.4 Identificação dos Stakeholders da Comunidade</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 32%;">Stakeholder</th>
+        <th>Interesse ou contribuição esperada</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Doadores individuais</td>
+        <td>Publicar itens, atualizar disponibilidade e combinar a entrega.</td>
+      </tr>
+      <tr>
+        <td>Pessoas e famílias beneficiárias</td>
+        <td>Localizar itens adequados e entrar em contato com o doador.</td>
+      </tr>
+      <tr>
+        <td>Instituições e organizações sociais</td>
+        <td>Divulgar necessidades recorrentes e apoiar a circulação de informações.</td>
+      </tr>
+      <tr>
+        <td>Associações e lideranças comunitárias</td>
+        <td>Compartilhar conhecimento do contexto local e sugerir melhorias.</td>
+      </tr>
+      <tr>
+        <td>Equipe de desenvolvimento</td>
+        <td>Planejar, implementar, testar, documentar e avaliar a solução.</td>
+      </tr>
+      <tr>
+        <td>Professor e avaliadores</td>
+        <td>Orientar o processo acadêmico e avaliar os entregáveis.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>4.1.5 Atividades e Tarefas Principais</h3>
+  <ul>
+    <li><strong>Atividade 1 – Pesquisa exploratória:</strong> reunir referências e compreender dificuldades de doadores e beneficiários.</li>
+    <li><strong>Atividade 2 – Requisitos:</strong> definir os perfis de usuário, os requisitos funcionais e não funcionais e os campos mínimos dos anúncios.</li>
+    <li><strong>Atividade 3 – Prototipação e Desenvolvimento:</strong> desenhar as telas e implementar o fluxo de publicação, busca e reserva.</li>
+    <li><strong>Atividade 4 – Revisão de privacidade:</strong> identificar dados necessários e restringir a exposição de endereços completos.</li>
+    <li><strong>Atividade 5 – Testes e Validação:</strong> executar testes automatizados com TDD e coletar feedback real com participantes.</li>
+    <li><strong>Atividade 6 – Documentação:</strong> atualizar o relatório, organizar evidências e gravar o vídeo de apresentação.</li>
+  </ul>
+
+  <h3>4.1.6 Ferramentas de Desenvolvimento e Teste</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 34%;">Ferramenta ou recurso</th>
+        <th>Uso previsto e consolidado</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Flutter e Dart</td>
+        <td>Framework e linguagem utilizados para implementar o aplicativo mobile na Etapa 2.</td>
+      </tr>
+      <tr>
+        <td>Git e GitHub (Issues e Milestones)</td>
+        <td>Controle de versões, compartilhamento de código entre a dupla e gestão do quadro Scrum (Product Backlog, Releases e Sprints).</td>
+      </tr>
+      <tr>
+        <td><code>flutter_test</code></td>
+        <td>Framework nativo utilizado para testes unitários, testes de widget e ciclo TDD.</td>
+      </tr>
+      <tr>
+        <td>Navegador Web / GitHub Pages</td>
+        <td>Execução multiplataforma e hospedagem da versão de demonstração para coleta de feedbacks.</td>
+      </tr>
+      <tr>
+        <td>Google Forms</td>
+        <td>Aplicação do questionário estruturado de validação com participantes reais.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>4.1.7 Métricas de Sucesso</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 24%;">Métrica</th>
+        <th style="width: 40%;">Meta inicial</th>
+        <th>Como verificar</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Compreensão do fluxo</td>
+        <td>Pelo menos 4 de 5 participantes concluem e avaliam positivamente o fluxo principal.</td>
+        <td>Questionário pós-uso com participantes.</td>
+      </tr>
+      <tr>
+        <td>Publicação de anúncio</td>
+        <td>Campos necessários compreendidos sem orientação constante.</td>
+        <td>Avaliação da tela de cadastro no formulário.</td>
+      </tr>
+      <tr>
+        <td>Busca de doação</td>
+        <td>Participante localiza um item por categoria e região.</td>
+        <td>Testes funcionais e de interface.</td>
+      </tr>
+      <tr>
+        <td>Clareza das informações</td>
+        <td>Ausência de dúvidas críticas sobre disponibilidade e contato.</td>
+        <td>Pergunta sobre clareza das funcionalidades.</td>
+      </tr>
+      <tr>
+        <td>Privacidade básica</td>
+        <td>Endereço completo e dados sensíveis não aparecem em anúncio público.</td>
+        <td>Revisão dos campos exibidos na listagem.</td>
+      </tr>
+      <tr>
+        <td>Organização da equipe</td>
+        <td>Tarefas prioritárias com responsável e estado registrados.</td>
+        <td>Inspeção do quadro Scrum no GitHub.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>4.1.8 Cronograma e Recursos</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 22%;">Período</th>
+        <th style="width: 48%;">Atividade</th>
+        <th>Entregável</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>24–25/10/2026</td>
+        <td>Consolidar problema, objetivo, escopo, métricas e protótipo inicial (Etapa 1).</td>
+        <td>Relatório parcial da Etapa 1.</td>
+      </tr>
+      <tr>
+        <td>03–08/11/2026 (Sprint 1)</td>
+        <td>Definir Flutter/Dart, levantar requisitos (RF01–RF08) e configurar GitHub e Scrum.</td>
+        <td>Repositório, requisitos e backlog.</td>
+      </tr>
+      <tr>
+        <td>09–15/11/2026 (Sprint 2)</td>
+        <td>Implementar modelo <code>Doacao</code>, repositório e as 3 telas principais.</td>
+        <td>MVP mobile navegável.</td>
+      </tr>
+      <tr>
+        <td>16–22/11/2026 (Sprint 3)</td>
+        <td>Implementar filtros combinados, reserva e executar ciclos TDD (12 testes).</td>
+        <td>Suíte de testes passando.</td>
+      </tr>
+      <tr>
+        <td>23–29/11/2026 (Sprint 4)</td>
+        <td>Publicar demonstração web, coletar feedbacks (8 respostas), gravar vídeo e finalizar relatório.</td>
+        <td>Relatório Final e vídeo (Etapa 2).</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- 5 ETAPA 2 -->
+  <h1 class="page-break">5 Etapa 2</h1>
+  <h2>5.1 Aplicação, Testes e Validação de um Projeto Orientado a Testes com Programação Mobile</h2>
+
+  <h3>5.1.1 Elaboração da Aplicação Mobile</h3>
+  <p>
+    Na Etapa 2, o aplicativo <strong>Doa Aí</strong> foi implementado em <strong>Flutter</strong> (SDK 3.50.1) utilizando a linguagem <strong>Dart</strong> (3.14.0) e componentes do padrão <strong>Material Design 3</strong>. O código-fonte completo encontra-se versionado no repositório GitHub da dupla (<code>https://github.com/matheushvargas/doa-ai</code>) e uma versão compilada para demonstração e testes remotos foi publicada no endereço <code>https://matheushvargas.github.io/doa-ai-app/</code>.
+  </p>
+  <p>
+    Para manter separação de responsabilidades e facilitar a realização de testes unitários independentes da interface gráfica, o projeto adotou uma arquitetura modular organizada no diretório <code>lib/</code>:
+  </p>
+  <pre>lib/
+├── main.dart                                 # Ponto de entrada e viewport mobile
+├── core/
+│   ├── constants/app_constants.dart          # Categorias e regiões padronizadas
+│   ├── routes/app_routes.dart                # Rotas nomeadas e NavigationBar
+│   └── theme/app_theme.dart                  # Paleta e tema Material 3
+├── models/
+│   └── doacao.dart                           # Modelo Doacao, validação e JSON
+├── repositories/
+│   └── doacao_repository.dart                # Estado (ChangeNotifier) e filtros
+├── screens/
+│   ├── home/home_screen.dart                 # Tela 1: Tela Inicial
+│   ├── cadastro/cadastro_doacao_screen.dart  # Tela 2: Cadastro de Doação
+│   └── listagem/listagem_doacoes_screen.dart # Tela 3: Listagem com Busca e Filtros
+└── widgets/
+    └── doacao_card.dart                      # Card reutilizável de doação</pre>
+
+  <p>
+    O modelo de dados <code>Doacao</code> (<code>lib/models/doacao.dart</code>) representa cada item publicado com os campos <code>id</code>, <code>titulo</code>, <code>descricao</code>, <code>categoria</code>, <code>regiao</code>, <code>nomeDoador</code>, <code>contatoDoador</code>, <code>dataCriacao</code>, <code>status</code> (enum <code>StatusDoacao</code>: <em>disponivel</em>, <em>reservada</em>, <em>concluida</em>) e <code>imagemUrl</code> opcional. A classe inclui o getter <code>isValida</code> para verificação dos campos obrigatórios, o método <code>copyWith()</code> para atualizações imutáveis de estado e os métodos <code>toMap()</code> e <code>fromMap()</code> para serialização. Em conformidade com a LGPD (BRASIL, 2018), o campo <code>regiao</code> restringe-se ao bairro ou macrorregião aproximada (por exemplo, <em>Centro</em>, <em>Zona Norte</em>, <em>Itajaí / Litoral Norte</em>), evitando a exposição de endereços residenciais.
+  </p>
+  <p>
+    A camada de gerenciamento de estado <code>DoacaoRepository</code> estende <code>ChangeNotifier</code>, permitindo que as telas sejam atualizadas automaticamente ao cadastrar ou reservar um item. A interface foi estruturada em três telas principais integradas por uma barra de navegação inferior (<code>NavigationBar</code>) e um <code>IndexedStack</code> em <code>MainNavigationShell</code>:
+  </p>
+  <ul>
+    <li><strong>Tela 1 — Tela Inicial (<code>HomeScreen</code>):</strong> apresenta um banner explicando a proposta do aplicativo, o contador dinâmico de doações cadastradas na comunidade, botões de atalho rápido (<em>"Quero Doar"</em> e <em>"Buscar Doações"</em>) e os cartões das doações mais recentes.</li>
+    <li><strong>Tela 2 — Cadastro de Doação (<code>CadastroDoacaoScreen</code>):</strong> disponibiliza formulário com <code>GlobalKey&lt;FormState&gt;</code> validando título, categoria (dropdown), região aproximada (dropdown), descrição/estado de conservação, nome do doador e telefone/WhatsApp. Após publicar com sucesso, exibe confirmação via <code>SnackBar</code>, limpa os campos e redireciona para a listagem.</li>
+    <li><strong>Tela 3 — Listagem com Busca e Filtros (<code>ListagemDoacoesScreen</code>):</strong> permite pesquisa textual em tempo real por título ou descrição, filtragem combinada por categoria e região, filtro rápido por disponibilidade (<em>FilterChip "Apenas disponíveis"</em>) e botão para limpar filtros. Ao selecionar <em>"Quero Receber"</em> em um cartão (<code>DoacaoCard</code>), um painel modal (<code>ModalBottomSheet</code>) exibe os detalhes completos, o contato do doador e o botão <em>"Reservar e Entrar em Contato"</em>, que atualiza o status da doação para <em>Reservada</em>.</li>
+  </ul>
+
+  <h3>5.1.2 Elaboração dos Testes</h3>
+  <p>
+    A verificação automatizada do aplicativo foi estruturada utilizando o pacote oficial <code>flutter_test</code>, contemplando <strong>12 casos de teste</strong> divididos entre testes unitários de regra de negócio (<code>test/doacao_test.dart</code>, casos CT01 a CT09) e testes de interface e navegação (<code>test/widget_test.dart</code>, casos CT10 a CT12). Os requisitos funcionais e não funcionais estabelecidos no planejamento serviram de referência direta para a definição de cada caso.
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 7%;">ID</th>
+        <th style="width: 17%;">Objetivo</th>
+        <th style="width: 26%;">Procedimento / Entrada</th>
+        <th style="width: 22%;">Resultado Esperado</th>
+        <th style="width: 20%;">Resultado Obtido</th>
+        <th style="width: 8%;">Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>CT01</td>
+        <td>Validar criação de <code>Doacao</code> válida</td>
+        <td>Instanciar <code>Doacao</code> com todos os campos preenchidos e verificar <code>isValida</code>.</td>
+        <td>Retornar <code>true</code> e status inicial <code>disponivel</code>.</td>
+        <td>Retornou <code>true</code> e status <code>disponivel</code>.</td>
+        <td>Passou</td>
+      </tr>
+      <tr>
+        <td>CT02</td>
+        <td>Invalidar <code>Doacao</code> com campos em branco</td>
+        <td>Instanciar <code>Doacao</code> com <code>titulo: '   '</code> e <code>contatoDoador: ''</code>.</td>
+        <td><code>isValida</code> deve retornar <code>false</code>.</td>
+        <td>Retornou <code>false</code>.</td>
+        <td>Passou</td>
+      </tr>
+      <tr>
+        <td>CT03</td>
+        <td>Garantir integridade de serialização</td>
+        <td>Converter <code>Doacao</code> (status <code>reservada</code>) via <code>toMap()</code> e reconstruir com <code>fromMap()</code>.</td>
+        <td>Manter <code>id</code>, <code>titulo</code> e <code>status</code> idênticos.</td>
+        <td>Todos os atributos preservados.</td>
+        <td>Passou</td>
+      </tr>
+      <tr>
+        <td>CT04</td>
+        <td>Cadastrar nova doação no repositório</td>
+        <td>Chamar <code>adicionarDoacao(nova)</code> com dados válidos.</td>
+        <td>Incrementar a lista em 1 item e posicionar no topo.</td>
+        <td>Lista aumentou de 3 para 4 itens; item no índice 0.</td>
+        <td>Passou</td>
+      </tr>
+      <tr>
+        <td>CT05</td>
+        <td>Rejeitar cadastro inválido no repositório</td>
+        <td>Chamar <code>adicionarDoacao()</code> com objeto contendo campos vazios.</td>
+        <td>Lançar exceção <code>ArgumentError</code>.</td>
+        <td>Exceção <code>ArgumentError</code> lançada.</td>
+        <td>Passou</td>
+      </tr>
+      <tr>
+        <td>CT06</td>
+        <td>Filtrar doações por categoria</td>
+        <td>Chamar <code>filtrar(categoria: 'Alimentos')</code>.</td>
+        <td>Retornar apenas itens da categoria Alimentos.</td>
+        <td>Retornou apenas "Cesta Básica Completa".</td>
+        <td>Passou</td>
+      </tr>
+      <tr>
+        <td>CT07</td>
+        <td>Filtrar doações por região</td>
+        <td>Chamar <code>filtrar(regiao: 'Zona Norte')</code>.</td>
+        <td>Retornar apenas itens da Zona Norte.</td>
+        <td>Retornou apenas "Agasalhos Infantis".</td>
+        <td>Passou</td>
+      </tr>
+      <tr>
+        <td>CT08</td>
+        <td>Combinar busca textual, categoria e região</td>
+        <td>Chamar <code>filtrar(termoBusca: 'Cesta', categoria: 'Alimentos', regiao: 'Centro')</code>.</td>
+        <td>Retornar exatamente 1 item correspondente.</td>
+        <td>Retornou 1 item ("Cesta Básica Completa").</td>
+        <td>Passou</td>
+      </tr>
+      <tr>
+        <td>CT09</td>
+        <td>Reservar item e filtrar disponíveis</td>
+        <td>Executar <code>atualizarStatus(id, reservada)</code> e <code>filtrar(apenasDisponiveis: true)</code>.</td>
+        <td>Omitir a doação reservada da listagem filtrada.</td>
+        <td>Item reservado não exibido no filtro.</td>
+        <td>Passou</td>
+      </tr>
+      <tr>
+        <td>CT10</td>
+        <td>Renderizar a Tela Inicial</td>
+        <td>Inicializar <code>DoaAiApp</code> no <code>WidgetTester</code>.</td>
+        <td>Exibir boas-vindas e botões "Quero Doar" e "Buscar Doações".</td>
+        <td>Widgets encontrados sem erros de layout.</td>
+        <td>Passou</td>
+      </tr>
+      <tr>
+        <td>CT11</td>
+        <td>Validar formulário vazio na interface</td>
+        <td>Navegar para "Quero Doar" e tocar em "Publicar Doação" sem preencher campos.</td>
+        <td>Exibir mensagem "Informe o título da doação".</td>
+        <td>Aviso exibido corretamente no campo.</td>
+        <td>Passou</td>
+      </tr>
+      <tr>
+        <td>CT12</td>
+        <td>Pesquisar item na tela de listagem</td>
+        <td>Acessar aba "Buscar" e digitar <code>'Livros'</code> no campo de busca.</td>
+        <td>Filtrar a lista exibindo "Livros Didáticos Ensino Médio".</td>
+        <td>Lista atualizada em tempo real na tela.</td>
+        <td>Passou</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p class="no-indent">Saída da execução do comando <code>flutter test</code> após os ajustes finais da aplicação:</p>
+  <pre>00:00 +0: Testes do modelo Doacao valida doacao com todos os campos preenchidos
+00:00 +1: Testes do modelo Doacao invalida doacao quando titulo ou contato estao vazios
+00:00 +2: Testes do modelo Doacao converte para Map e volta para Doacao
+00:00 +3: Testes do DoacaoRepository (cadastro e filtros) adiciona nova doacao na lista
+00:00 +4: Testes do DoacaoRepository (cadastro e filtros) da erro ao tentar adicionar doacao invalida
+00:00 +5: Testes do DoacaoRepository (cadastro e filtros) filtra doacoes por categoria
+00:00 +6: Testes do DoacaoRepository (cadastro e filtros) filtra doacoes por regiao
+00:00 +7: Testes do DoacaoRepository (cadastro e filtros) filtra combinando busca, categoria e regiao
+00:00 +8: Testes do DoacaoRepository (cadastro e filtros) atualiza status para reservada e filtra apenas disponiveis
+00:00 +9: carrega a tela inicial com as doacoes recentes
+00:01 +10: valida campos obrigatorios na tela de cadastro
+00:02 +11: busca doacao pelo campo de pesquisa na listagem
+00:02 +12: All tests passed!</pre>
+
+  <h3>5.1.3 Validação do Projeto</h3>
+  <p>
+    Para validar a clareza do fluxo e a usabilidade da aplicação com usuários reais, o aplicativo em Flutter foi disponibilizado publicamente via navegador em formato mobile (<code>https://matheushvargas.github.io/doa-ai-app/</code>) e apresentado a <strong>8 participantes</strong>, que interagiram com as três telas principais e responderam a um questionário estruturado de 12 perguntas no Google Forms. A amostra superou a meta inicial definida na seção 4.1.7 (mínimo de 5 participantes).
+  </p>
+  <p>
+    Em relação ao perfil dos 8 respondentes (Figuras 1 a 5), 62,5% (5 participantes) possuem entre 18 e 25 anos, 25% (2) entre 36 e 45 anos e 12,5% (1) menos de 18 anos. Além disso, 75% (6 participantes) afirmaram já ter realizado ou recebido alguma doação anteriormente, confirmando familiaridade com o contexto do problema.
+  </p>
+  <p>
+    Quanto à avaliação da solução, <strong>100% dos participantes</strong> avaliaram positivamente a proposta do <em>Doa Aí</em> (75% como <em>Excelente</em> e 25% como <em>Boa</em>) e consideraram as funcionalidades claras e intuitivas (100% responderam <em>Sim</em>). Na facilidade de utilização, 75% classificaram como <em>Muito fácil</em> e 25% como <em>Fácil</em>; no design e organização das telas, 75% avaliaram como <em>Excelente</em> e 25% como <em>Bom</em>. Sobre qual funcionalidade consideraram mais útil, 62,5% marcaram <em>Todas as anteriores</em>, enquanto cadastro, visualização de itens disponíveis e busca/filtros receberam 12,5% cada.
+  </p>
+  <p>
+    No quesito confiabilidade e impacto, 87,5% (7 participantes) não encontraram erros ou dificuldades durante o uso (12,5% indicou ter encontrado alguma dificuldade), 87,5% acreditam que o aplicativo facilita doações e contribui socialmente (12,5% <em>Talvez</em>) e 87,5% afirmaram que utilizariam ou recomendariam o aplicativo (12,5% <em>Talvez</em>). Na avaliação quantitativa de 1 a 5, <strong>7 participantes (87,5%) atribuíram nota máxima 5</strong> e 1 participante (12,5%) atribuiu nota 4, resultando em <strong>média geral de 4,88 em 5,00</strong>. Como sugestão qualitativa na questão aberta, foi registrado o pedido de incluir <em>"Uma mensagem de incentivo à doação mostrando os benefícios para ambos"</em>.
+  </p>
+
+  <div class="figure-box">
+    <div class="figure-caption">Figura 1 – Perfil etário e experiência prévia dos 8 participantes com doações</div>
+    <img src="evidencias/forms_1_perfil.png" alt="Gráficos das perguntas 1 e 2 do formulário" />
+    <div class="figure-source">Fonte: Dados coletados pelos autores via Google Forms (2026).</div>
+  </div>
+
+  <div class="figure-box">
+    <div class="figure-caption">Figura 2 – Avaliação da proposta do aplicativo e facilidade de utilização</div>
+    <img src="evidencias/forms_2_proposta_facilidade.png" alt="Gráficos das perguntas 3 e 4 do formulário" />
+    <div class="figure-source">Fonte: Dados coletados pelos autores via Google Forms (2026).</div>
+  </div>
+
+  <div class="figure-box">
+    <div class="figure-caption">Figura 3 – Avaliação de design, clareza das funcionalidades e recursos mais úteis</div>
+    <img src="evidencias/forms_3_design_funcionalidades.png" alt="Gráficos das perguntas 5, 6 e 7 do formulário" />
+    <div class="figure-source">Fonte: Dados coletados pelos autores via Google Forms (2026).</div>
+  </div>
+
+  <div class="figure-box">
+    <div class="figure-caption">Figura 4 – Ocorrência de dificuldades, contribuição social e recomendação do aplicativo</div>
+    <img src="evidencias/forms_4_erros_impacto.png" alt="Gráficos das perguntas 8, 9 e 10 do formulário" />
+    <div class="figure-source">Fonte: Dados coletados pelos autores via Google Forms (2026).</div>
+  </div>
+
+  <div class="figure-box">
+    <div class="figure-caption">Figura 5 – Nota geral atribuída ao aplicativo (1 a 5) e sugestão de melhoria registrada</div>
+    <img src="evidencias/forms_5_nota_sugestoes.png" alt="Gráficos das perguntas 11 e 12 do formulário" />
+    <div class="figure-source">Fonte: Dados coletados pelos autores via Google Forms (2026).</div>
+  </div>
+
+  <p class="no-indent"><strong>Ajustes de interface e melhorias implementadas durante os ciclos de revisão:</strong></p>
+  <ul>
+    <li><strong>Adaptação de viewport mobile para navegadores desktop:</strong> inclusão de <code>LayoutBuilder</code> em <code>lib/main.dart</code> limitando a largura máxima a 410 px em telas maiores que 500 px, permitindo que os avaliadores testassem o layout em formato de smartphone diretamente pelo navegador.</li>
+    <li><strong>Correção de overflow em telas menores:</strong> ajuste de <code>Row</code> para <code>Wrap</code> e uso de <code>isExpanded: true</code> nos campos <code>DropdownButtonFormField</code> das telas de cadastro e listagem, eliminando cortes de texto detectados nos testes de widget.</li>
+    <li><strong>Filtro de disponibilidade e modal de reserva:</strong> adição do <code>FilterChip</code> <em>"Apenas disponíveis"</em> e do modal detalhado com atualização imediata de status para <em>Reservada</em>.</li>
+    <li><strong>Melhoria futura mapeada pelo feedback:</strong> incorporação da sugestão recebida na pergunta 12 para exibir mensagens motivacionais destacando o impacto positivo para doadores e beneficiários na próxima versão.</li>
+  </ul>
+
+  <h3>5.1.4 Ciclo de Desenvolvimento e Validação com TDD</h3>
+  <p>
+    O desenvolvimento das regras de negócio centrais seguiu a prática do Desenvolvimento Orientado a Testes (<em>Test-Driven Development</em> – TDD), cujo ciclo é composto por três etapas contínuas: <strong>Vermelho</strong> (escrever um teste automatizado que falha porque o comportamento ainda não existe), <strong>Verde</strong> (implementar o código mínimo para o teste passar) e <strong>Refatoração</strong> (melhorar a estrutura e legibilidade do código mantendo os testes passando) (BECK, 2010). Abaixo estão registrados os ciclos aplicados no projeto.
+  </p>
+  <p>
+    <strong>Ciclo TDD 1 — Validação de campos em branco com espaços no modelo <code>Doacao</code>:</strong> Na fase <em>Vermelho</em>, criou-se o teste CT02 passando <code>titulo: '   '</code> (apenas espaços em branco). Como uma checagem simples com <code>isNotEmpty</code> considerava espaços válidos, o teste falhou. Na fase <em>Verde</em>, aplicou-se <code>.trim().isNotEmpty</code> na validação de título e contato em <code>lib/models/doacao.dart</code>, fazendo o teste passar. Na fase de <em>Refatoração</em>, estendeu-se o getter <code>isValida</code> para todos os seis campos obrigatórios e adicionou-se proteção com <code>ArgumentError</code> em <code>DoacaoRepository.adicionarDoacao</code> (verificada pelo teste CT05).
+  </p>
+  <pre>// Trecho da refatoração final em lib/models/doacao.dart
+bool get isValida =>
+    titulo.trim().isNotEmpty &amp;&amp;
+    descricao.trim().isNotEmpty &amp;&amp;
+    categoria.trim().isNotEmpty &amp;&amp;
+    regiao.trim().isNotEmpty &amp;&amp;
+    nomeDoador.trim().isNotEmpty &amp;&amp;
+    contatoDoador.trim().isNotEmpty;</pre>
+
+  <p>
+    <strong>Ciclo TDD 2 — Busca textual combinada com filtros de categoria e região:</strong> Na fase <em>Vermelho</em>, escreveram-se os testes CT06, CT07 e CT08 exigindo que <code>repository.filtrar(...)</code> filtrasse simultaneamente por termo de busca, categoria e região. Antes da implementação completa, a consulta retornava toda a lista (3 itens em vez de 1). Na fase <em>Verde</em>, implementou-se a filtragem via <code>.where(...)</code> em <code>DoacaoRepository</code>. Na <em>Refatoração</em>, normalizou-se o termo de busca com <code>trim().toLowerCase()</code> fora do laço, ampliou-se a pesquisa para título e descrição e uniformizou-se o tratamento da opção padrão <code>'Todas'</code>.
+  </p>
+  <p>
+    <strong>Ciclo TDD 3 — Atualização de status e filtro de doações disponíveis:</strong> Na fase <em>Vermelho</em>, definiu-se o teste CT09 para garantir que um item marcado como <code>StatusDoacao.reservada</code> não aparecesse quando <code>apenasDisponiveis: true</code> estivesse ativo. Na fase <em>Verde</em>, adicionou-se <code>atualizarStatus()</code> utilizando <code>copyWith()</code> e a condição booleana no método <code>filtrar()</code>. Na <em>Refatoração</em>, a regra testada foi conectada ao <code>FilterChip</code> e ao modal de reserva da tela <code>ListagemDoacoesScreen</code>, garantindo consistência entre a lógica de domínio e a interface.
+  </p>
+
+  <!-- 6 SCRUM CONFIGURADO -->
+  <h1 class="page-break">6 SCRUM Configurado</h1>
+  <p>
+    O gerenciamento das atividades do projeto utilizou práticas ágeis do Scrum adaptadas à formação atual da dupla e ao cronograma da Etapa 2 (SCHWABER; SUTHERLAND, 2020). Para registro efetivo do <em>Product Backlog</em>, das <em>Releases</em> e das <em>Sprints</em> em ferramenta de gerenciamento de projetos, utilizou-se o sistema de <strong>Issues e Milestones do GitHub</strong> no repositório oficial do projeto (<code>https://github.com/matheushvargas/doa-ai/milestones</code> e <code>https://github.com/matheushvargas/doa-ai/issues</code>).
+  </p>
+  <p class="no-indent"><strong>Papéis definidos na dupla:</strong></p>
+  <ul>
+    <li><strong>Iurilene Sousa dos Santos (Product Owner e Desenvolvimento Mobile):</strong> priorização do backlog com foco nos usuários, estruturação inicial do projeto em Flutter, desenvolvimento das telas e revisão da documentação técnica.</li>
+    <li><strong>Matheus Henrique Vargas (Scrum Master, QA/TDD e Desenvolvimento):</strong> facilitação dos alinhamentos e controle de prazos, configuração do ambiente Git/GitHub e Scrum, implementação da busca/filtros, construção da suíte de testes automatizados (TDD) e consolidação da validação.</li>
+  </ul>
+
+  <p class="no-indent"><strong>Configuração do Backlog, Releases e Sprints no GitHub Milestones e Issues:</strong></p>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 24%;">Release / Sprint</th>
+        <th style="width: 14%;">Período</th>
+        <th style="width: 34%;">Itens do Product Backlog (Issues)</th>
+        <th style="width: 16%;">Responsável</th>
+        <th style="width: 12%;">Estado</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Release 1.0 – Sprint 1:</strong> Planejamento</td>
+        <td>03/11 a 08/11</td>
+        <td>#1 Definição da tecnologia Flutter, requisitos (RF01–RF08, RNF01–RNF04) e setup GitHub.</td>
+        <td>Matheus e Iurilene</td>
+        <td>Concluída</td>
+      </tr>
+      <tr>
+        <td><strong>Release 1.0 – Sprint 2:</strong> MVP Mobile</td>
+        <td>09/11 a 15/11</td>
+        <td>#2 [RF01] Tela Inicial com resumo e doações recentes.<br />#3 [RF02/RF03] Cadastro de Doação com validação de campos.</td>
+        <td>Iurilene</td>
+        <td>Concluída</td>
+      </tr>
+      <tr>
+        <td><strong>Release 2.0 – Sprint 3:</strong> Filtros e TDD</td>
+        <td>16/11 a 22/11</td>
+        <td>#4 [RF04/RF05/RF06] Listagem com busca e filtros por categoria e região.<br />#5 [RF07/RF08] Filtro de disponíveis e reserva de doação.<br />#6 [TDD] Suíte de 12 testes automatizados unitários e de widget.</td>
+        <td>Matheus</td>
+        <td>Concluída</td>
+      </tr>
+      <tr>
+        <td><strong>Release 2.0 – Sprint 4:</strong> Validação e Entrega</td>
+        <td>23/11 a 29/11</td>
+        <td>#7 [Validação] Publicação Web e coleta de 8 feedbacks no Google Forms.<br />#8 [Entrega] Vídeo de apresentação e Relatório Final Etapa 2.</td>
+        <td>Iurilene e Matheus</td>
+        <td>Concluída</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- 7 VÍDEO DE APRESENTAÇÃO -->
+  <h1>7 Vídeo de Apresentação</h1>
+  <h2>7.1 Etapa 1</h2>
+  <p>
+    A apresentação da Etapa 1 explicou, de forma objetiva, o problema comunitário investigado, a ideia do <em>Doa Aí</em>, os perfis de usuários, o escopo delimitado e o fluxo representado na prova de conceito, além das métricas propostas, do cronograma e da organização inicial com Scrum.
+  </p>
+
+  <h2>7.2 Etapa 2</h2>
+  <p>
+    O vídeo de apresentação final da Etapa 2 foi gravado com duração total de <strong>1 minuto e 54 segundos</strong> (dentro do limite máximo de 3 minutos exigido nos critérios de avaliação) e publicado no YouTube na modalidade <strong>Não-Listado</strong>, apresentando o funcionamento do aplicativo mobile, os testes automatizados com TDD e os resultados da validação.
+  </p>
+  <p class="no-indent">
+    <strong>Link do vídeo (YouTube – Não-Listado):</strong>
+    <a href="https://www.youtube.com/watch?v=HoyJX4yPVus">https://www.youtube.com/watch?v=HoyJX4yPVus</a>
+  </p>
+
+  <!-- 8 CONCLUSÃO -->
+  <h1>8 Conclusão</h1>
+  <p>
+    O projeto <em>Doa Aí</em> cumpriu o objetivo proposto nas Etapas 1 e 2 ao transformar a concepção inicial em um aplicativo mobile funcional desenvolvido em Flutter, estruturado de maneira modular e voltado à aproximação entre doadores e pessoas que necessitam de doações na comunidade. Ao organizar os anúncios por categoria, região aproximada e disponibilidade, a solução reduz a dispersão das informações e preserva a privacidade dos usuários em consonância com a LGPD.
+  </p>
+  <p>
+    A adoção do Desenvolvimento Orientado a Testes (TDD) permitiu validar as regras críticas de negócio — como verificação de campos obrigatórios, filtragem combinada e atualização de status — antes e durante a evolução da interface, resultando em uma suíte com 12 testes automatizados (unitários e de widget) integralmente aprovados. Na etapa de validação empírica com 8 participantes reais via formulário online, o aplicativo obteve 100% de aprovação quanto à clareza das funcionalidades e nota média de 4,88 em 5,00.
+  </p>
+  <p>
+    Como limitação atual, a versão implementada mantém os dados em memória para fins de prototipação funcional e validação acadêmica. Para trabalhos futuros, planeja-se integrar persistência em banco de dados em nuvem, autenticação de usuários e a inclusão de mensagens de incentivo à doação destacando benefícios mútuos, conforme sugestão coletada durante a validação com os participantes.
+  </p>
+
+  <!-- 9 REFERÊNCIAS BIBLIOGRÁFICAS -->
+  <h1 class="page-break">9 Referências Bibliográficas</h1>
+  <p class="ref-item">
+    BECK, Kent. <strong>TDD: Desenvolvimento Guiado por Testes</strong>. Porto Alegre: Bookman, 2010.
+  </p>
+  <p class="ref-item">
+    BRASIL. <strong>Lei nº 13.709, de 14 de agosto de 2018</strong>. Lei Geral de Proteção de Dados Pessoais (LGPD). Brasília, DF: Presidência da República, 2018. Disponível em: https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm. Acesso em: 24 out. 2026.
+  </p>
+  <p class="ref-item">
+    DART. <strong>Dart Documentation: Language &amp; Effective Dart</strong>. Google, 2026. Disponível em: https://dart.dev/guides. Acesso em: 22 nov. 2026.
+  </p>
+  <p class="ref-item">
+    FLUTTER. <strong>Flutter Documentation &amp; Testing Flutter Apps</strong>. Google, 2026. Disponível em: https://docs.flutter.dev/testing/overview. Acesso em: 22 nov. 2026.
+  </p>
+  <p class="ref-item">
+    NAÇÕES UNIDAS BRASIL. <strong>Objetivo de Desenvolvimento Sustentável 10: redução das desigualdades</strong>. [S. l.], [s. d.-a]. Disponível em: https://brasil.un.org/pt-br/sdgs/10. Acesso em: 24 out. 2026.
+  </p>
+  <p class="ref-item">
+    NAÇÕES UNIDAS BRASIL. <strong>Objetivo de Desenvolvimento Sustentável 12: consumo e produção responsáveis</strong>. [S. l.], [s. d.-b]. Disponível em: https://brasil.un.org/pt-br/sdgs/12. Acesso em: 24 out. 2026.
+  </p>
+  <p class="ref-item">
+    SCHWABER, Ken; SUTHERLAND, Jeff. <strong>O Guia do Scrum: o guia definitivo para o Scrum: as regras do jogo</strong>. Nov. 2020. Disponível em: https://scrumguides.org/docs/scrumguide/v2020/2020-Scrum-Guide-Portuguese-Brazilian.pdf. Acesso em: 24 out. 2026.
+  </p>
+
+</body>
+</html>
