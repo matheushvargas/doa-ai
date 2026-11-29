@@ -215,6 +215,31 @@
       border: 1px solid #cccccc;
     }
 
+    .figure-grid {
+      display: flex;
+      justify-content: center;
+      gap: 14pt;
+      margin-top: 6pt;
+    }
+
+    .figure-grid .subfig {
+      flex: 1;
+      max-width: 45%;
+      text-align: center;
+    }
+
+    .figure-grid .subfig img {
+      max-width: 100%;
+      max-height: 10.5cm;
+      border: 1px solid #999999;
+      border-radius: 6px;
+    }
+
+    .figure-grid .subfig-label {
+      font-size: 9.5pt;
+      margin-top: 4pt;
+    }
+
     .figure-source {
       font-size: 9.5pt;
       margin-top: 4pt;
@@ -597,6 +622,40 @@
     <li><strong>Tela 3 — Listagem com Busca e Filtros (<code>ListagemDoacoesScreen</code>):</strong> permite pesquisa textual em tempo real por título ou descrição, filtragem combinada por categoria e região, filtro rápido por disponibilidade (<em>FilterChip "Apenas disponíveis"</em>) e botão para limpar filtros. Ao selecionar <em>"Quero Receber"</em> em um cartão (<code>DoacaoCard</code>), um painel modal (<code>ModalBottomSheet</code>) exibe os detalhes completos, o contato do doador e o botão <em>"Reservar e Entrar em Contato"</em>, que atualiza o status da doação para <em>Reservada</em>.</li>
   </ul>
 
+  <p>
+    Além da versão Web hospedada para demonstração remota, o projeto inclui configuração completa para compilação Android (diretório <code>android/</code> e fluxo automatizado de build de APK em <code>.github/workflows/build-apk.yml</code>). As Figuras 1 e 2 apresentam as capturas de tela da aplicação executada em ambiente Android.
+  </p>
+
+  <div class="figure-box">
+    <div class="figure-caption">Figura 1 – Tela Inicial e Tela de Cadastro de Doação do aplicativo Doa Aí</div>
+    <div class="figure-grid">
+      <div class="subfig">
+        <img src="evidencias/01-tela-inicial.png" alt="Tela Inicial do Doa Aí" />
+        <div class="subfig-label">(a) Tela Inicial (<code>HomeScreen</code>)</div>
+      </div>
+      <div class="subfig">
+        <img src="evidencias/02-cadastro.png" alt="Tela de Cadastro do Doa Aí" />
+        <div class="subfig-label">(b) Cadastro de Doação (<code>CadastroDoacaoScreen</code>)</div>
+      </div>
+    </div>
+    <div class="figure-source">Fonte: Capturas de tela produzidas pelos autores (2026).</div>
+  </div>
+
+  <div class="figure-box">
+    <div class="figure-caption">Figura 2 – Listagem com busca/filtros e modal de reserva de doação</div>
+    <div class="figure-grid">
+      <div class="subfig">
+        <img src="evidencias/03-listagem-filtros.png" alt="Listagem com busca e filtros" />
+        <div class="subfig-label">(a) Listagem e Filtros (<code>ListagemDoacoesScreen</code>)</div>
+      </div>
+      <div class="subfig">
+        <img src="evidencias/04-reserva.png" alt="Modal de detalhes e reserva" />
+        <div class="subfig-label">(b) Detalhes e Reserva da Doação</div>
+      </div>
+    </div>
+    <div class="figure-source">Fonte: Capturas de tela produzidas pelos autores (2026).</div>
+  </div>
+
   <h3>5.1.2 Elaboração dos Testes</h3>
   <p>
     A verificação automatizada do aplicativo foi estruturada utilizando o pacote oficial <code>flutter_test</code>, contemplando <strong>12 casos de teste</strong> divididos entre testes unitários de regra de negócio (<code>test/doacao_test.dart</code>, casos CT01 a CT09) e testes de interface e navegação (<code>test/widget_test.dart</code>, casos CT10 a CT12). Os requisitos funcionais e não funcionais estabelecidos no planejamento serviram de referência direta para a definição de cada caso.
@@ -733,7 +792,7 @@
     Para validar a clareza do fluxo e a usabilidade da aplicação com usuários reais, o aplicativo em Flutter foi disponibilizado publicamente via navegador em formato mobile (<code>https://matheushvargas.github.io/doa-ai-app/</code>) e apresentado a <strong>8 participantes</strong>, que interagiram com as três telas principais e responderam a um questionário estruturado de 12 perguntas no Google Forms. A amostra superou a meta inicial definida na seção 4.1.7 (mínimo de 5 participantes).
   </p>
   <p>
-    Em relação ao perfil dos 8 respondentes (Figuras 1 a 5), 62,5% (5 participantes) possuem entre 18 e 25 anos, 25% (2) entre 36 e 45 anos e 12,5% (1) menos de 18 anos. Além disso, 75% (6 participantes) afirmaram já ter realizado ou recebido alguma doação anteriormente, confirmando familiaridade com o contexto do problema.
+    Em relação ao perfil dos 8 respondentes (Figuras 3 a 7), 62,5% (5 participantes) possuem entre 18 e 25 anos, 25% (2) entre 36 e 45 anos e 12,5% (1) menos de 18 anos. Além disso, 75% (6 participantes) afirmaram já ter realizado ou recebido alguma doação anteriormente, confirmando familiaridade com o contexto do problema.
   </p>
   <p>
     Quanto à avaliação da solução, <strong>100% dos participantes</strong> avaliaram positivamente a proposta do <em>Doa Aí</em> (75% como <em>Excelente</em> e 25% como <em>Boa</em>) e consideraram as funcionalidades claras e intuitivas (100% responderam <em>Sim</em>). Na facilidade de utilização, 75% classificaram como <em>Muito fácil</em> e 25% como <em>Fácil</em>; no design e organização das telas, 75% avaliaram como <em>Excelente</em> e 25% como <em>Bom</em>. Sobre qual funcionalidade consideraram mais útil, 62,5% marcaram <em>Todas as anteriores</em>, enquanto cadastro, visualização de itens disponíveis e busca/filtros receberam 12,5% cada.
@@ -743,31 +802,31 @@
   </p>
 
   <div class="figure-box">
-    <div class="figure-caption">Figura 1 – Perfil etário e experiência prévia dos 8 participantes com doações</div>
+    <div class="figure-caption">Figura 3 – Perfil etário e experiência prévia dos 8 participantes com doações</div>
     <img src="evidencias/forms_1_perfil.png" alt="Gráficos das perguntas 1 e 2 do formulário" />
     <div class="figure-source">Fonte: Dados coletados pelos autores via Google Forms (2026).</div>
   </div>
 
   <div class="figure-box">
-    <div class="figure-caption">Figura 2 – Avaliação da proposta do aplicativo e facilidade de utilização</div>
+    <div class="figure-caption">Figura 4 – Avaliação da proposta do aplicativo e facilidade de utilização</div>
     <img src="evidencias/forms_2_proposta_facilidade.png" alt="Gráficos das perguntas 3 e 4 do formulário" />
     <div class="figure-source">Fonte: Dados coletados pelos autores via Google Forms (2026).</div>
   </div>
 
   <div class="figure-box">
-    <div class="figure-caption">Figura 3 – Avaliação de design, clareza das funcionalidades e recursos mais úteis</div>
+    <div class="figure-caption">Figura 5 – Avaliação de design, clareza das funcionalidades e recursos mais úteis</div>
     <img src="evidencias/forms_3_design_funcionalidades.png" alt="Gráficos das perguntas 5, 6 e 7 do formulário" />
     <div class="figure-source">Fonte: Dados coletados pelos autores via Google Forms (2026).</div>
   </div>
 
   <div class="figure-box">
-    <div class="figure-caption">Figura 4 – Ocorrência de dificuldades, contribuição social e recomendação do aplicativo</div>
+    <div class="figure-caption">Figura 6 – Ocorrência de dificuldades, contribuição social e recomendação do aplicativo</div>
     <img src="evidencias/forms_4_erros_impacto.png" alt="Gráficos das perguntas 8, 9 e 10 do formulário" />
     <div class="figure-source">Fonte: Dados coletados pelos autores via Google Forms (2026).</div>
   </div>
 
   <div class="figure-box">
-    <div class="figure-caption">Figura 5 – Nota geral atribuída ao aplicativo (1 a 5) e sugestão de melhoria registrada</div>
+    <div class="figure-caption">Figura 7 – Nota geral atribuída ao aplicativo (1 a 5) e sugestão de melhoria registrada</div>
     <img src="evidencias/forms_5_nota_sugestoes.png" alt="Gráficos das perguntas 11 e 12 do formulário" />
     <div class="figure-source">Fonte: Dados coletados pelos autores via Google Forms (2026).</div>
   </div>
